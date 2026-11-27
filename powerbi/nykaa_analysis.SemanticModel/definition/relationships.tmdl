@@ -1,0 +1,17 @@
+relationship 216f8e6d-c518-499b-a677-6dbfdbe18409
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Order Date'
+	toColumn: LocalDateTable_0cf378ab-3503-48d4-8f1d-4fedccee97da.Date
+
+relationship AutoDetected_df1555a8-3f9f-4b69-910c-89a24a65b09e
+	fromColumn: Customers.'Acquisition Channel'
+	toColumn: Channels.'Acquisition Channel'
+
+relationship AutoDetected_e47401fc-5208-4154-926d-cc1c47315eba
+	fromColumn: Orders.'Customer ID'
+	toColumn: Customers.'Customer ID'
+
+relationship AutoDetected_348f017e-0ef8-44c6-9e73-3b57ff23204f
+	fromColumn: Orders.'Product ID'
+	toColumn: Products.'Product ID'
+

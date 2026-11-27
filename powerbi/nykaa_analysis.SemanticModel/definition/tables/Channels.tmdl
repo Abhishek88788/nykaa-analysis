@@ -1,0 +1,54 @@
+table Channels
+	lineageTag: 6ba2770f-b44c-42e5-a904-077937176172
+
+	column 'Acquisition Channel'
+		dataType: string
+		lineageTag: c2000b87-fb0b-4dc0-a8ba-fe4c81d9ef2b
+		summarizeBy: none
+		sourceColumn: Acquisition Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Type'
+		dataType: string
+		lineageTag: 9fa9ba3e-5edc-4b4f-a445-427e3940b56f
+		summarizeBy: none
+		sourceColumn: Channel Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Spend Jun-Aug (₹)'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 9a99321d-3c87-4e48-9b16-3261f15a957f
+		summarizeBy: none
+		sourceColumn: Spend Jun-Aug (₹)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'What the money paid for'
+		dataType: string
+		lineageTag: 253edbe7-9cef-4904-87df-5ca6ce12ca07
+		summarizeBy: none
+		sourceColumn: What the money paid for
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Channels = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\abhis\Desktop\naykaa\dataset"),
+				    #"C:\Users\abhis\Desktop\naykaa\dataset\_Channels csv1" = Source{[#"Folder Path"="C:\Users\abhis\Desktop\naykaa\dataset\",Name="Channels.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\abhis\Desktop\naykaa\dataset\_Channels csv1",[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Acquisition Channel", type text}, {"Channel Type", type text}, {"Spend Jun-Aug (₹)", Currency.Type}, {"What the money paid for", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "nykaa_analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "042b57f3-3aa4-4d96-b125-eec3d4a4ae2e"
+  }
+}

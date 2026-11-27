@@ -1,0 +1,78 @@
+table Customers
+	lineageTag: 41d4ff4d-930d-4dd0-8143-3f3bfe21dc38
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 6ecd34f4-5d82-4854-8815-a79759f46b74
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Order Date'
+		dataType: string
+		lineageTag: 24fd0022-87bd-4978-939d-02896198a1fd
+		summarizeBy: none
+		sourceColumn: First Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: aacd5f84-b8a1-48d2-a2b2-b4f1650b2c18
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City Tier'
+		dataType: string
+		lineageTag: 4c0dba89-86d0-47c8-97fa-cbd9fa90d464
+		summarizeBy: none
+		sourceColumn: City Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: c93ee8b7-2e24-4b0e-983a-86b1b36c5eaf
+		summarizeBy: none
+		sourceColumn: Age Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Acquisition Channel'
+		dataType: string
+		lineageTag: c237df32-0afa-4a42-b7dd-69e0e542164b
+		summarizeBy: none
+		sourceColumn: Acquisition Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Welcome Offer'
+		dataType: string
+		lineageTag: ef57775b-9443-462e-8ad0-c80d0c47e4ad
+		summarizeBy: none
+		sourceColumn: Welcome Offer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\abhis\Desktop\naykaa\dataset"),
+				    #"C:\Users\abhis\Desktop\naykaa\dataset\_Customers csv1" = Source{[#"Folder Path"="C:\Users\abhis\Desktop\naykaa\dataset\",Name="Customers.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\abhis\Desktop\naykaa\dataset\_Customers csv1",[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Imported CSV",{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer ID", type text}, {"First Order Date", type text}, {"City", type text}, {"City Tier", type text}, {"Age Group", type text}, {"Acquisition Channel", type text}, {"Welcome Offer", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each true),
+				    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows","Bombay","Mumbai",Replacer.ReplaceText,{"City"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

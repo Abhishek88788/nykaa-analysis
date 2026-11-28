@@ -19,7 +19,6 @@ ref table Orders
 ref table DateTableTemplate_2178cb4c-6b08-4edf-bf88-f4abc0416bb8
 ref table LocalDateTable_0cf378ab-3503-48d4-8f1d-4fedccee97da
 ref table Products
-ref table all_measures
 
 ref cultureInfo en-US
 

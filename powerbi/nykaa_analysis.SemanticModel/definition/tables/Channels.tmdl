@@ -7,6 +7,8 @@ table Channels
 		summarizeBy: none
 		sourceColumn: Acquisition Channel
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Channel Type'
@@ -14,6 +16,8 @@ table Channels
 		lineageTag: 9fa9ba3e-5edc-4b4f-a445-427e3940b56f
 		summarizeBy: none
 		sourceColumn: Channel Type
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -24,6 +28,8 @@ table Channels
 		summarizeBy: none
 		sourceColumn: Spend Jun-Aug (₹)
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
@@ -33,6 +39,8 @@ table Channels
 		lineageTag: 253edbe7-9cef-4904-87df-5ca6ce12ca07
 		summarizeBy: none
 		sourceColumn: What the money paid for
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -47,6 +55,8 @@ table Channels
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Acquisition Channel", type text}, {"Channel Type", type text}, {"Spend Jun-Aug (₹)", Currency.Type}, {"What the money paid for", type text}})
 				in
 				    #"Changed Type"
+
+	changedProperty = IsHidden
 
 	annotation PBI_NavigationStepName = Navigation
 

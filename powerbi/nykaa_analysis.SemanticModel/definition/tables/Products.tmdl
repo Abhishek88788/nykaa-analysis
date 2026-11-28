@@ -35,14 +35,12 @@ table Products
 
 	column 'MRP (₹)'
 		dataType: decimal
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: 0.00
 		lineageTag: bdf9a8f0-2f0c-42c1-9ff4-7277c5269ed2
 		summarizeBy: none
 		sourceColumn: MRP (₹)
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	partition Products = m
 		mode: import

@@ -43,24 +43,22 @@ table Orders
 
 	column Quantity
 		dataType: decimal
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		lineageTag: fbcdbb17-db53-4131-a630-c5d27da0d6e0
 		summarizeBy: sum
 		sourceColumn: Quantity
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Discount %'
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 4fe1dcb8-898a-40f6-97ee-6c63ba2da8f0
 		summarizeBy: sum
 		sourceColumn: Discount %
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Order Type'
 		dataType: string

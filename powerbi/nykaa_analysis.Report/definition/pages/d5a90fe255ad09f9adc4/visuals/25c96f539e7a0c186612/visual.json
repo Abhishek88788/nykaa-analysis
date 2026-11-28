@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "25c96f539e7a0c186612",
+  "position": {
+    "x": 695.71416606643322,
+    "y": 539.28139499824113,
+    "z": 3,
+    "height": 433.97728605169266,
+    "width": 617.49778053233717
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "all_measures"
+                    }
+                  },
+                  "Property": "Test_Matched_Rows"
+                }
+              },
+              "queryRef": "all_measures.Test_Matched_Rows",
+              "nativeQueryRef": "Test_Matched_Rows"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a25fa23962f3bd4f319f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "all_measures"
+              }
+            },
+            "Property": "Test_Matched_Rows"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

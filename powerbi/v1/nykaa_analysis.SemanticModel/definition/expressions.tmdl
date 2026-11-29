@@ -1,0 +1,6 @@
+/// Folder that contains Customers.csv, Orders.csv, Products.csv and Channels.csv. Change this once on your machine, then refresh.
+expression DataFolder = "C:\Users\abhis\Desktop\naykaa\dataset" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 855a1747-13c5-4fc0-909e-e72fd30437c3
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,173 @@
+table Orders
+	lineageTag: dca33d08-1471-4696-90c5-78d10f4c2e78
+
+	/// MRP x quantity x (1 - discount). List-price-based revenue, not profit.
+	measure 'Net Revenue' = SUM(Orders[Line Revenue])
+		formatString: \₹#,##0
+		displayFolder: Revenue
+		lineageTag: 0512dcdf-6938-4155-a962-0bec6d3e74ef
+
+	/// Net revenue from each customer's first order.
+	measure 'First Order Revenue' = CALCULATE([Net Revenue], Orders[Order Number] = 1)
+		formatString: \₹#,##0
+		displayFolder: Revenue
+		lineageTag: dc6d5bbe-a222-462f-bd6c-9230cde67f4d
+
+	/// Net revenue from second and later orders.
+	measure 'Repeat Order Revenue' = CALCULATE([Net Revenue], Orders[Order Number] > 1)
+		formatString: \₹#,##0
+		displayFolder: Revenue
+		lineageTag: 7f80a0df-b9fd-48a0-b232-1264fca4b736
+
+	/// Share of net revenue from second and later orders.
+	measure 'Repeat Revenue Share' = DIVIDE([Repeat Order Revenue], [Net Revenue])
+		formatString: 0.0%
+		displayFolder: Revenue
+		lineageTag: 0da52258-b7f7-417b-81c4-61dbc9054b10
+
+	/// Net revenue per order.
+	measure AOV = DIVIDE([Net Revenue], COUNTROWS(Orders))
+		formatString: \₹#,##0
+		displayFolder: Revenue
+		lineageTag: 0b0b87b6-3374-43e5-bcf3-524621680164
+
+	/// Count of first orders.
+	measure 'First Orders' = CALCULATE(COUNTROWS(Orders), Orders[Order Number] = 1)
+		formatString: #,##0
+		displayFolder: Orders
+		lineageTag: 601c417b-85fb-4480-9fcc-bf5a8b59c5b8
+
+	/// Count of second orders.
+	measure 'Second Orders' = CALCULATE(COUNTROWS(Orders), Orders[Order Number] = 2)
+		formatString: #,##0
+		displayFolder: Orders
+		lineageTag: 21cb8ab3-c8b6-407e-9759-11cdfc702031
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: ce314282-b887-4655-a4b3-596dd4971307
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5c68a6ea-77d7-417a-9ddc-2e95471d543e
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: 216f8e6d-c518-499b-a677-6dbfdbe18409
+			defaultHierarchy: LocalDateTable_0cf378ab-3503-48d4-8f1d-4fedccee97da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 0bafb07e-29c5-49fa-80e2-e78f1a6da184
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 9fe984a6-a3d7-4b43-82b2-c04180d9bfe5
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		lineageTag: fbcdbb17-db53-4131-a630-c5d27da0d6e0
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount %'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4fe1dcb8-898a-40f6-97ee-6c63ba2da8f0
+		summarizeBy: sum
+		sourceColumn: Discount %
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Type'
+		dataType: string
+		lineageTag: 618e1d21-e912-483c-956b-79c96bcdffd2
+		summarizeBy: none
+		sourceColumn: Order Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category' = RELATED(Products[Category])
+		dataType: string
+		isHidden
+		lineageTag: 629e1b0a-c4ab-492c-ad5d-f4bb2bd85bde
+		summarizeBy: none
+
+	column 'Line Revenue' = CONVERT(RELATED(Products[MRP (₹)]) * Orders[Quantity] * (1 - Orders[Discount %]), CURRENCY)
+		dataType: decimal
+		isHidden
+		formatString: \₹#,##0
+		lineageTag: b51a7769-3549-49a0-9dff-fbd17691dcfb
+		summarizeBy: none
+
+	column 'Discount Value' = CONVERT(RELATED(Products[MRP (₹)]) * Orders[Quantity] * Orders[Discount %], CURRENCY)
+		dataType: decimal
+		isHidden
+		formatString: \₹#,##0
+		lineageTag: b907d42f-6331-4f62-8039-b64ba9240146
+		summarizeBy: none
+
+	column 'Order Number' =
+			VAR _customer = Orders[Customer ID]
+			VAR _date = Orders[Order Date]
+			VAR _id = Orders[Order ID]
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            ALL(Orders),
+			            Orders[Customer ID] = _customer
+			                && (Orders[Order Date] < _date || (Orders[Order Date] = _date && Orders[Order ID] <= _id))
+			        )
+			    )
+		dataType: int64
+		isHidden
+		lineageTag: aaf52935-24fd-43e5-b006-967125b95b54
+		summarizeBy: none
+
+	column 'Week Start' = Orders[Order Date] - WEEKDAY(Orders[Order Date], 3)
+		dataType: dateTime
+		formatString: dd mmm
+		lineageTag: 9384a871-6840-43ef-8796-ba0a416176a4
+		summarizeBy: none
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolder),
+				    File = Table.SelectRows(Source, each [Name] = "Orders.csv"){0}[Content],
+				    Imported = Csv.Document(File, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Imported, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Order ID", type text}, {"Order Date", type date}, {"Customer ID", type text}, {"Product ID", type text}, {"Quantity", Int64.Type}, {"Discount %", Int64.Type}, {"Order Type", type text}}, "en-GB"),
+				    Scaled = Table.TransformColumns(Typed, {{"Discount %", each _ / 100, type number}}),
+				    Percent = Table.TransformColumnTypes(Scaled, {{"Discount %", Percentage.Type}})
+				in
+				    Percent
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

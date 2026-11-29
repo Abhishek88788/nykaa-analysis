@@ -1,0 +1,243 @@
+table Customers
+	lineageTag: 41d4ff4d-930d-4dd0-8143-3f3bfe21dc38
+
+	/// Distinct customers whose first order falls in the filtered period.
+	measure 'New Customers' = DISTINCTCOUNT(Customers[Customer ID])
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: 026a2682-1dbd-4691-bec0-6a591748dbe0
+
+	/// Distinct customers with two or more orders by 31 Oct 2026.
+	measure 'Repeat Customers' = SUM(Customers[Is Repeat])
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: ba6baad0-290d-4fcf-b99d-107a68a3d073
+
+	/// Customers with 2+ orders divided by new customers.
+	measure 'Repeat Purchase Rate' = DIVIDE([Repeat Customers], [New Customers])
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: c5d28bea-bfb9-4348-aca6-41d48ace2a0c
+
+	/// Management target for the repeat purchase rate.
+	measure 'Target Repeat Rate' = 0.4
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: acea3ca2-f820-400d-a193-8943985b34b4
+
+	/// Percentage points below (positive) or above (negative) the target.
+	measure 'Retention Gap pp' = ([Target Repeat Rate] - [Repeat Purchase Rate]) * 100
+		formatString: 0.0
+		displayFolder: Customers
+		lineageTag: 6eadae6a-0c8e-477b-8bc6-2db47b95b1d8
+
+	/// Share of customers who reordered within 60 days of the first order; fair across first-order months.
+	measure '60-Day Repeat Rate' = DIVIDE(SUM(Customers[Repeated Within 60 Days]), [New Customers])
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 58a194f2-d9b4-413e-9372-d7215b7d5c2b
+
+	/// Extra repeat customers needed to hit the target.
+	measure 'Customers Needed to Reach Target' = MAX(0, ROUNDUP([Target Repeat Rate] * [New Customers] - [Repeat Customers], 0))
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: 75ae8e9a-0b04-484f-bb4b-df057f2a9d54
+
+	/// Dynamic sentence for the overview insight tile.
+	measure 'Executive Insight' = "To reach " & FORMAT([Target Repeat Rate], "0%") & " we need " & FORMAT([Customers Needed to Reach Target], "#,##0") & " more repeat customers (gap " & FORMAT([Retention Gap pp], "0.0") & " pp)."
+		displayFolder: Narrative
+		lineageTag: 9cb78890-16d8-43b6-a5a8-f065d9e16e11
+
+	/// Net revenue divided by new customers.
+	measure 'Revenue per Customer' = DIVIDE([Net Revenue], [New Customers])
+		formatString: \₹#,##0
+		displayFolder: Customers
+		lineageTag: 52fb97b3-c49b-4398-b554-52ef3e5a5db4
+
+	/// Average rupee discount on the first order.
+	measure 'Avg First-Order Discount' = AVERAGE(Customers[First Order Discount Value])
+		formatString: \₹#,##0
+		displayFolder: Offer
+		lineageTag: fd930848-4c67-482a-ba73-539c0dda7843
+
+	/// Share of repeat customers with at least one repeat order at 0% discount.
+	measure 'Full-Price Repeat Share' = DIVIDE(SUM(Customers[Has Full-Price Repeat Order]), [Repeat Customers])
+		formatString: 0.0%
+		displayFolder: Offer
+		lineageTag: 7fd405e8-4c48-46e8-8bf4-c31ef5cbbfc0
+
+	/// Median days from first to second order among repeat customers.
+	measure 'Median Days to 2nd Order' = MEDIAN(Customers[Days to Second Order])
+		formatString: 0.0
+		displayFolder: Category
+		lineageTag: 5a865778-2115-4dda-9e69-45d31c7bc2d7
+
+	/// Share of customers acquired with the 40% welcome offer.
+	measure 'Share on 40% Offer' = DIVIDE(CALCULATE([New Customers], Customers[Welcome Offer] = "40% Off"), CALCULATE([New Customers], REMOVEFILTERS(Customers[Welcome Offer])))
+		formatString: 0.0%
+		displayFolder: Offer
+		lineageTag: 9ea4720e-633c-4a1f-ad9c-7695f43596dc
+
+	/// Repeat rate for 40% welcome-offer customers.
+	measure 'Repeat Rate 40% Offer' = CALCULATE([Repeat Purchase Rate], Customers[Welcome Offer] = "40% Off")
+		formatString: 0.0%
+		displayFolder: Offer
+		lineageTag: 982a8981-1627-4019-a7f5-54e61f00e4c8
+
+	/// Repeat rate for 20% welcome-offer customers.
+	measure 'Repeat Rate 20% Offer' = CALCULATE([Repeat Purchase Rate], Customers[Welcome Offer] = "20% Off")
+		formatString: 0.0%
+		displayFolder: Offer
+		lineageTag: 2fd87eec-b065-4c48-ba09-23925fe6c1de
+
+	/// Repeat rate for customers without a welcome offer.
+	measure 'Repeat Rate No Offer' = CALCULATE([Repeat Purchase Rate], Customers[Welcome Offer] = "No Offer")
+		formatString: 0.0%
+		displayFolder: Offer
+		lineageTag: bc5b5d8b-3c05-497f-9e3c-df4bc7a8b8ce
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 6ecd34f4-5d82-4854-8815-a79759f46b74
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Order Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 24fd0022-87bd-4978-939d-02896198a1fd
+		summarizeBy: none
+		sourceColumn: First Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column City
+		dataType: string
+		lineageTag: aacd5f84-b8a1-48d2-a2b2-b4f1650b2c18
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City Tier'
+		dataType: string
+		lineageTag: 4c0dba89-86d0-47c8-97fa-cbd9fa90d464
+		summarizeBy: none
+		sourceColumn: City Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: c93ee8b7-2e24-4b0e-983a-86b1b36c5eaf
+		summarizeBy: none
+		sourceColumn: Age Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Acquisition Channel'
+		dataType: string
+		isHidden
+		lineageTag: c237df32-0afa-4a42-b7dd-69e0e542164b
+		summarizeBy: none
+		sourceColumn: Acquisition Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Welcome Offer'
+		dataType: string
+		lineageTag: ef57775b-9443-462e-8ad0-c80d0c47e4ad
+		summarizeBy: none
+		sourceColumn: Welcome Offer
+		sortByColumn: 'Welcome Offer Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orders Count' = COUNTROWS(RELATEDTABLE(Orders))
+		dataType: int64
+		isHidden
+		lineageTag: ce8cc419-3398-4afd-9ee9-b50338113745
+		summarizeBy: none
+
+	column 'Is Repeat' = IF(Customers[Orders Count] >= 2, 1, 0)
+		dataType: int64
+		isHidden
+		lineageTag: 3fa76ee0-aa55-46ab-82aa-96f178fe6267
+		summarizeBy: none
+
+	column 'First Category' = MAXX(FILTER(RELATEDTABLE(Orders), Orders[Order Number] = 1), Orders[Product Category])
+		dataType: string
+		lineageTag: c798633c-5aa3-456e-9789-04cc3d3f80e7
+		summarizeBy: none
+
+	column 'Second Order Category' = MAXX(FILTER(RELATEDTABLE(Orders), Orders[Order Number] = 2), Orders[Product Category])
+		dataType: string
+		lineageTag: 5e39cdf1-3a9c-494f-b12c-1d38a2c4480e
+		summarizeBy: none
+
+	column 'Second Order Date' = MAXX(FILTER(RELATEDTABLE(Orders), Orders[Order Number] = 2), Orders[Order Date])
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: e77dd14c-8bb2-4207-9bce-c6ceb3ddfb50
+		summarizeBy: none
+
+	column 'Days to Second Order' = IF(NOT ISBLANK(Customers[Second Order Date]), DATEDIFF(Customers[First Order Date], Customers[Second Order Date], DAY))
+		dataType: int64
+		isHidden
+		lineageTag: a97586f9-3c25-4a66-9ab3-2b66df8646be
+		summarizeBy: none
+
+	column 'Repeated Within 60 Days' = IF(NOT ISBLANK(Customers[Days to Second Order]) && Customers[Days to Second Order] <= 60, 1, 0)
+		dataType: int64
+		isHidden
+		lineageTag: a6866687-5b6b-4273-a4b4-21e2fb10b020
+		summarizeBy: none
+
+	column 'First-Order Discount Flag' = IF(MAXX(FILTER(RELATEDTABLE(Orders), Orders[Order Number] = 1), Orders[Discount %]) > 0, "Discounted", "Full price")
+		dataType: string
+		lineageTag: c627bee5-907a-4c66-ac6b-d80f37e79127
+		summarizeBy: none
+
+	column 'First Order Discount Value' = MAXX(FILTER(RELATEDTABLE(Orders), Orders[Order Number] = 1), Orders[Discount Value])
+		dataType: decimal
+		isHidden
+		formatString: \₹#,##0
+		lineageTag: 29bae2e4-2bec-49a1-a23a-c5933424669b
+		summarizeBy: none
+
+	column 'Has Full-Price Repeat Order' = IF(COUNTROWS(FILTER(RELATEDTABLE(Orders), Orders[Order Number] > 1 && Orders[Discount %] = 0)) > 0, 1, 0)
+		dataType: int64
+		isHidden
+		lineageTag: 4140ce08-92c5-4c63-811f-8c748d7b24f4
+		summarizeBy: none
+
+	column 'Welcome Offer Sort'
+		dataType: int64
+		isHidden
+		lineageTag: ae8b8c89-a602-4940-9d3c-bbff7d228abc
+		summarizeBy: none
+		sourceColumn: Welcome Offer Sort
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolder),
+				    File = Table.SelectRows(Source, each [Name] = "Customers.csv"){0}[Content],
+				    Imported = Csv.Document(File, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Imported, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Customer ID", type text}, {"First Order Date", type date}, {"City", type text}, {"City Tier", type text}, {"Age Group", type text}, {"Acquisition Channel", type text}, {"Welcome Offer", type text}}, "en-GB"),
+				    Cleaned = Table.ReplaceValue(Typed, "Bombay", "Mumbai", Replacer.ReplaceText, {"City"}),
+				    Sorted = Table.AddColumn(Cleaned, "Welcome Offer Sort", each if [Welcome Offer] = "40% Off" then 1 else if [Welcome Offer] = "20% Off" then 2 else 3, Int64.Type)
+				in
+				    Sorted
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

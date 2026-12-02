@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b01e7f6ba5adcbf6d581",
   "position": {
     "x": 344,
@@ -165,16 +165,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Customers"
+                    "Entity": "Channels"
                   }
                 },
-                "Property": "Repeat Purchase Rate"
+                "Property": "Cost per Repeat Customer"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {

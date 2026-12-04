@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "aeed313bb9ad198c4f6e",
   "position": {
     "x": 1288,
@@ -22,12 +22,11 @@
                     "value": "Recommendation",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#A3004F"
+                      "fontSize": "16pt",
+                      "color": "#a3004f"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
                 "textRuns": [
@@ -35,12 +34,11 @@
                     "value": "Hold Instagram. Do not shift budget to Google Ads on this evidence: it costs more per repeat customer and carries more 40%-offer customers. Trial extra budget in Referral and content. Profit by channel cannot be judged (no margin data).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13px",
-                      "color": "#25252D"
+                      "fontSize": "12pt",
+                      "color": "#25252d"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

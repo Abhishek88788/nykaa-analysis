@@ -22,7 +22,7 @@
                     "value": "Strategy",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
+                      "fontSize": "16pt",
                       "color": "#a3004f"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Invest retention budget in skincare replenishment and use makeup as an entry point with a skincare cross-sell. Categories here are first-purchase categories, not later purchases. Fragrance retains weakest and needs a closer look.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13px",
+                      "fontSize": "12pt",
                       "color": "#25252d"
                     }
                   }

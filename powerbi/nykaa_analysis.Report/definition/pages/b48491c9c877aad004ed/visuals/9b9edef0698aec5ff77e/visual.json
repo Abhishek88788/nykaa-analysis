@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9b9edef0698aec5ff77e",
   "position": {
     "x": 1128,
@@ -22,25 +22,23 @@
                     "value": "Recommendation",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#A3004F"
+                      "fontSize": "16pt",
+                      "color": "#a3004f"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "Test 20% or a targeted offer against 40% with a randomised holdout. Offers were not randomly assigned, so part of the gap may be channel mix. Add a post-first-order nudge for deal-led customers.",
+                    "value": "Test 20% or a targeted offer against 40% with a randomized holdout. Offers were not randomly assigned, so part of the gap may be channel mix. Add a post-first-order nudge for deal-led customers.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13px",
-                      "color": "#25252D"
+                      "fontSize": "12pt",
+                      "color": "#25252d"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

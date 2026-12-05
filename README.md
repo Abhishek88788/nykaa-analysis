@@ -3,7 +3,7 @@ https://abhishek88788.github.io/nykaa-analysis/
 https://www.kaggle.com/datasets/memesu/naykaa-dataset-dumy
 
 ### 📊 Download Interactive Dashboard
-👉 **[Download nykaa_analysis.pbix (v1.0.0)](https://github.com)**
+👉 **[Download nykaa_analysis.pbix (v1.0.0)](https://github.com/Abhishek88788/nykaa-analysis/releases/tag/v1.0.0)**
 
 
 

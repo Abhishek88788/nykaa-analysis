@@ -1,59 +1,43 @@
-<svg width="760" height="175" viewBox="0 0 760 175" fill="none" xmlns="http://w3.org">
-  <style>
-    .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #1F2937; }
-    .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #6B7280; }
-    .kpi-pink { font: 800 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #FC2779; }
-    .kpi-label { font: 600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #4B5563; }
-    .gap-badge { font: 700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #DC2626; }
-    .target-text { font: 700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #111827; }
-    
-    @keyframes fillBar {
-      from { width: 0px; }
-      to { width: 210.7px; }
-    }
-    .animated-fill {
-      animation: fillBar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-  </style>
-
-  <!-- Card Background -->
-  <rect x="1" y="1" width="758" height="173" rx="14" fill="#FFFFFF" stroke="#FCE7F3" stroke-width="2"/>
-
-  <!-- Header -->
-  <text x="28" y="36" class="title">Repeat Purchase Rate vs. Target Benchmark</text>
-  <text x="28" y="56" class="subtitle">589 of 2,000 new customers returned • Need +194 repeat buyers to hit goal</text>
-
-  <!-- Right KPI Callout -->
-  <text x="732" y="42" text-anchor="end" class="kpi-pink">30.1%</text>
-  <text x="732" y="59" text-anchor="end" class="kpi-label">ACTUAL REPEAT RATE</text>
-
-  <!-- Progress Track (Total Width = 700px representing 100%) -->
-  <rect x="30" y="88" width="700" height="28" rx="14" fill="#F3F4F6"/>
-
-  <!-- Target Gap Highlight Zone (30.1% to 40.0% -> x=240.7 to x=310) -->
-  <rect x="240.7" y="88" width="69.3" height="28" fill="#FEE2E2"/>
-
-  <!-- Animated Actual Fill (30.1% of 700px = 210.7px) -->
-  <rect x="30" y="88" width="210.7" height="28" rx="14" fill="url(#nykaaGrad)" class="animated-fill"/>
-
-  <!-- 40% Target Marker Line (30 + 0.40 * 700 = 310) -->
-  <line x1="310" y1="78" x2="310" y2="126" stroke="#111827" stroke-width="2.5" stroke-dasharray="4 3"/>
-  <circle cx="310" cy="78" r="3.5" fill="#111827"/>
-  <text x="310" y="71" text-anchor="middle" class="target-text">🎯 40.0% Target</text>
-
-  <!-- Gap Callout Pill Below -->
-  <rect x="205" y="132" width="140" height="24" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
-  <text x="275" y="148" text-anchor="middle" class="gap-badge">▼ -9.9% Gap (-194)</text>
-
-  <!-- Scale Labels -->
-  <text x="30" y="148" class="subtitle">0%</text>
-  <text x="730" y="148" text-anchor="end" class="subtitle">100%</text>
-
-  <!-- Gradient Definition -->
+<svg width="760" height="175" viewBox="0 0 760 175" xmlns="http://w3.org">
   <defs>
     <linearGradient id="nykaaGrad" x1="30" y1="88" x2="240.7" y2="88" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FF5E9C"/>
       <stop offset="100%" stop-color="#FC2779"/>
     </linearGradient>
   </defs>
+
+  <!-- Card Background -->
+  <rect x="1" y="1" width="758" height="173" rx="14" fill="#FFFFFF" stroke="#FCE7F3" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="18" fill="#1F2937">Repeat Purchase Rate vs. Target Benchmark</text>
+  <text x="28" y="56" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6B7280">589 of 2,000 new customers returned | Need +194 repeat buyers to hit goal</text>
+
+  <!-- Right KPI Callout -->
+  <text x="732" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="26" fill="#FC2779">30.1%</text>
+  <text x="732" y="59" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="11" fill="#4B5563">ACTUAL REPEAT RATE</text>
+
+  <!-- Progress Track (700px = 100%) -->
+  <rect x="30" y="88" width="700" height="28" rx="14" fill="#F3F4F6"/>
+
+  <!-- Target Gap Highlight Zone (30.1% to 40.0%) -->
+  <rect x="240.7" y="88" width="69.3" height="28" fill="#FEE2E2"/>
+
+  <!-- Animated Pink Fill Bar (30.1% = 210.7px) -->
+  <rect x="30" y="88" width="0" height="28" rx="14" fill="url(#nykaaGrad)">
+    <animate attributeName="width" from="0" to="210.7" dur="1.2s" fill="freeze" />
+  </rect>
+
+  <!-- 40% Target Marker Line -->
+  <line x1="310" y1="78" x2="310" y2="126" stroke="#111827" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <circle cx="310" cy="78" r="3.5" fill="#111827"/>
+  <text x="310" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="12" fill="#111827">40.0% Target</text>
+
+  <!-- Gap Callout Pill -->
+  <rect x="200" y="132" width="150" height="24" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="275" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="12" fill="#DC2626">-9.9% Gap (-194)</text>
+
+  <!-- Scale Labels -->
+  <text x="30" y="148" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6B7280">0%</text>
+  <text x="730" y="148" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6B7280">100%</text>
 </svg>

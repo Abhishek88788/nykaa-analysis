@@ -24,3 +24,6 @@ https://github.com/user-attachments/assets/5605a03b-4913-4a2a-904b-fbabb98f67b7
 <p align="center">
   <img src="./assets/category_retention_page.png" alt="Project screenshot" width="400" />
 </p>
+<p align="center">
+  <img src="./assets/naykaa_logo.svg" alt="Project screenshot" width="400" />
+</p>

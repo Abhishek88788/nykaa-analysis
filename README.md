@@ -130,6 +130,23 @@ This is an independent portfolio project using **simulated data**. It is not rea
 
 <div align="center">
 
-**Built by [Abhishek Nishad](https://github.com/Abhishek88788)** · Licensed under MIT
+<a href="https://github.com/Abhishek88788">
+  <img src="https://img.shields.io/badge/Built_by-Abhishek-181717?style=for-the-badge&logo=github&logoColor=white" alt="Built by Abhishek Nishad on GitHub" />
+</a>
+
+<br/><br/>
+
+### ⭐ Found this useful? Give it a star!
+<sub>It takes one click and helps others discover the project.</sub>
+
+<br/>
+
+<a href="https://github.com/Abhishek88788/nykaa-analysis">
+  <img src="https://img.shields.io/github/stars/Abhishek88788/nykaa-analysis?style=social" alt="GitHub stars" />
+</a>
+
+<br/>
+
+<sub>Licensed under MIT</sub>
 
 </div>

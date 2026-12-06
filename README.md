@@ -24,9 +24,3 @@ https://github.com/user-attachments/assets/5605a03b-4913-4a2a-904b-fbabb98f67b7
 <p align="center">
   <img src="./assets/category_retention_page.png" alt="Project screenshot" width="400" />
 </p>
-
-
-<p align="center">
-  <img src="./assets/retention_gap.svg" alt="Repeat Purchase Rate 30.1% vs 40% Target" width="760" />
-</p>
-

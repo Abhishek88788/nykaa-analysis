@@ -1,3 +1,5 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 
+# Personal local files - never push to GitHub
+/local-only/ 
